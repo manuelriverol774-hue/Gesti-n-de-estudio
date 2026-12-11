@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sesiones de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<section class="band top"><div class="wrap">
+  <div class="head">
+    <div><h1>Sesiones de estudio</h1><p class="mut" style="margin:6px 0 0">Agenda tus sesiones y mide el tiempo que de verdad estudias.</p></div>
+    <div class="week" id="kpis"></div>
+  </div>
+  <div class="main">
+    <div class="card" aria-labelledby="tt">
+      <h2 id="tt" style="font-size:20px">Cronómetro</h2>
+      <div class="clock num" id="clock" aria-live="off">00:00:00</div>
+      <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
+      <div class="meta"><span id="tLeft">Elige una sesión para empezar</span><span id="tGoal"></span></div>
+      <div class="row" style="margin-bottom:14px">
+        <div><label class="lbl" for="tSel">Sesión</label><select id="tSel"></select></div>
+        <div id="freeBox" hidden><label class="lbl" for="tSub">Materia de la sesión libre</label><input id="tSub" list="subs" maxlength="40" placeholder="Ej. Física"><div class="err" id="tErr"></div></div>
+      </div>
+      <div class="row">
+        <button class="btn red" id="bStart">Iniciar</button>
+        <button class="btn" id="bStop" disabled>Terminar y guardar</button>
+        <button class="btn ghost" id="bReset" disabled>Descartar</button>
+      </div>
+    </div>
+    <form class="card" id="form" novalidate>
+      <h2 style="font-size:20px;margin-bottom:16px">Agendar sesión</h2>
+      <div class="f"><label class="lbl" for="fSub">Materia *</label><input id="fSub" list="subs" maxlength="40" autocomplete="off" placeholder="Ej. Matemáticas"><div class="err"></div></div>
+      <div class="f"><label class="lbl" for="fTop">Tema (opcional)</label><input id="fTop" maxlength="60" placeholder="Ej. Integrales por partes"><div class="err"></div></div>
+      <div class="row">
+        <div class="f"><label class="lbl" for="fDate">Fecha *</label><input type="date" id="fDate"><div class="err"></div></div>
+        <div class="f"><label class="lbl" for="fTime">Hora *</label><input type="time" id="fTime" step="300"><div class="err"></div></div>
+      </div>
+      <div class="f"><label class="lbl" for="fDur">Duración (minutos) *</label><input type="number" id="fDur" min="15" max="240" step="5" value="50" inputmode="numeric"><div class="err"></div></div>
+      <button class="btn" type="submit" style="width:100%">Agendar</button>
+    </form>
+  </div>
+  <datalist id="subs"></datalist>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="agh"><h2>Agenda semanal</h2>
+    <div class="nav"><button class="btn ghost" id="wPrev" aria-label="Semana anterior">←</button><span id="wLbl" class="num" style="font-weight:700"></span><button class="btn ghost" id="wNext" aria-label="Semana siguiente">→</button><button class="btn ghost" id="wNow">Hoy</button></div>
+  </div>
+  <p class="mut" style="font-size:13px;margin:-8px 0 14px">Datos de ejemplo cargados para que veas cómo funciona; puedes eliminarlos.</p>
+  <div id="agenda"></div>
+</div></section>
+
+<section class="band"><div class="wrap prog">
+  <div>
+    <h2>Progreso de la semana</h2>
+    <div class="big num" id="pBig" style="margin-top:18px">0 h</div>
+    <div class="mut" id="pSub"></div>
+    <div class="bar" style="margin-top:14px;height:18px"><i id="pFill" style="width:0"></i></div>
+    <form class="goal" id="gForm" novalidate>
+      <div style="flex:1"><label class="lbl" for="gIn">Meta semanal (horas)</label><input type="number" id="gIn" min="1" max="80" step="0.5" inputmode="decimal"></div>
+      <button class="btn ghost">Guardar</button>
+    </form>
+    <div class="err" id="gErr"></div>
+  </div>
+  <div>
+    <h3 style="font-size:20px;margin-bottom:12px">Por materia</h3>
+    <div class="leg"><span><i style="background:var(--ink)"></i>Estudiado</span><span><i style="background:var(--line)"></i>Planificado</span></div>
+    <div id="bySub"></div>
+  </div>
+</div></section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tMsg"></span><button id="tUndo" hidden>Deshacer</button></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
